@@ -5,12 +5,12 @@ void main() {
   test('a scanned code carries the bridge and the console port', () {
     expect(
       ConsoleEndpoint.pageLink(
-        page: 'https://atlanwhite147.github.io/openzclick/',
+        page: 'https://tshihad.github.io/openzclick/',
         host: '192.168.1.24',
         port: 47124,
         code: 'abcd',
       ),
-      'https://atlanwhite147.github.io/openzclick/'
+      'https://tshihad.github.io/openzclick/'
       '?bridge=192.168.1.24%3A47124&code=abcd',
     );
   });
@@ -29,7 +29,7 @@ void main() {
 
   test('the page reads back what the code carried', () {
     final String link = ConsoleEndpoint.pageLink(
-      page: 'https://atlanwhite147.github.io/openzclick/',
+      page: 'https://tshihad.github.io/openzclick/',
       host: '192.168.1.24',
       port: 47124,
       code: 'abcd',

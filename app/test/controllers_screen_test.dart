@@ -32,7 +32,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(
-      find.textContaining('github.com/Atlanwhite147/openzclick/releases'),
+      find.textContaining('github.com/tshihad/openzclick/releases'),
       findsOneWidget,
     );
     expect(find.text('Copy the download link'), findsOneWidget);

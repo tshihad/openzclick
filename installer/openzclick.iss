@@ -11,7 +11,7 @@
 #define AppName "openzclick"
 #define AppVersion "0.3.0"
 #define AppPublisher "openzclick contributors"
-#define AppUrl "https://github.com/Atlanwhite147/openzclick"
+#define AppUrl "https://github.com/tshihad/openzclick"
 #define AppExe "openzclick.exe"
 
 [Setup]

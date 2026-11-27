@@ -11,4 +11,4 @@ library;
 /// downloadable file existed, let alone where. Anyone who had not read the
 /// README stopped on that line, which is the first place the journey broke.
 const String downloadsUrl =
-    'https://github.com/Atlanwhite147/openzclick/releases/latest';
+    'https://github.com/tshihad/openzclick/releases/latest';

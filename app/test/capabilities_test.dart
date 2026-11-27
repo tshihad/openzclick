@@ -10,7 +10,7 @@ void main() {
       // reported as a wrong code.
       expect(
         Capabilities.canDialFrom(
-          Uri.parse('https://atlanwhite147.github.io/openzclick/'),
+          Uri.parse('https://tshihad.github.io/openzclick/'),
           web: true,
         ),
         isFalse,

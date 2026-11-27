@@ -50,7 +50,7 @@ Captured from a Click v2 (firmware `1.1.0`) over WinRT and asserted by a test:
 2. **A connection is not a service table.** The first discovery right after a connection can return without the vendor service. Retry it before concluding that a channel is missing.
 3. **An echo is not an answer.** The encrypted handshake is answered either with the device public key or with a bare `RideOn` echo and then silence. A Click v2 does the second, and the plain handshake has to go out anyway, because that is what makes it stream its buttons. The decision rests on the derived session, not on having received bytes.
 
-The controller report lives in [#3](https://github.com/Atlanwhite147/openzclick/issues/3), with the address, the GATT tree and the raw frames.
+The controller report (address, GATT tree and raw frames) was filed as issue #3 on the original upstream project.
 
 </details>
 
@@ -69,7 +69,7 @@ The controller report lives in [#3](https://github.com/Atlanwhite147/openzclick/
 ✅ verified · ⚠️ works with a platform constraint · ❌ not implemented, open to a contributor
 
 The macOS missing piece is one file, next to the Linux and Windows ones that already
-work: [macOS `CGEventPost`](https://github.com/Atlanwhite147/openzclick/issues/2).
+work: macOS `CGEventPost` (tracked as issue #2 on the original upstream project).
 
 ## Features
 
@@ -89,34 +89,44 @@ work: [macOS `CGEventPost`](https://github.com/Atlanwhite147/openzclick/issues/2
 FTMS is decoded and encoded in pure Dart: the bridge can drive a real trainer. Presenting
 itself to an application as a trainer is not written yet (see *Becoming the trainer*).
 
-## Download
+## Build
 
-| Platform | File | Notes |
-|---|---|---|
-| Web | [atlanwhite147.github.io/openzclick](https://atlanwhite147.github.io/openzclick/) | nothing to install: Chrome or Edge, the controller pairs over Web Bluetooth. MyWhoosh cannot find a plain page, see below |
-| Windows | [`openzclick-setup.exe`](https://github.com/Atlanwhite147/openzclick/releases/download/latest/openzclick-setup.exe) | installs for your user alone, no administrator prompt, shortcut in the Start menu. Windows may warn once about an unknown publisher: *More info*, then *Run anyway* |
-| Windows, portable | [`openzclick-windows-x64.zip`](https://github.com/Atlanwhite147/openzclick/releases/download/latest/openzclick-windows-x64.zip) | unzip anywhere, double click `openzclick.exe`; nothing is registered |
-| Android | [`app-release.apk`](https://github.com/Atlanwhite147/openzclick/releases/download/latest/app-release.apk) | open the file on the phone and accept *install from this source*; updates install over the previous version |
-| macOS | [`openzclick-macos.zip`](https://github.com/Atlanwhite147/openzclick/releases/download/latest/openzclick-macos.zip) | unzip, drag `openzclick.app` into *Applications*. Unsigned: the first launch is refused, so open *System Settings › Privacy & Security*, scroll down and press **Open Anyway**. Controller, gears, network and console work; keyboard injection is not implemented on macOS |
-| iOS | [`openzclick-unsigned.ipa`](https://github.com/Atlanwhite147/openzclick/releases/download/latest/openzclick-unsigned.ipa) | needs a computer: sign with Sideloadly or AltStore, 7 days with a free Apple ID |
+This fork does not link to prebuilt binaries. Build the application from source
+so you know exactly what you install.
 
-Only macOS is built automatically, along with the page on GitHub Pages. The other files are built on request and stay on the release until their own workflow runs again:
+**Android APK** (needs the Flutter SDK and JDK 17):
 
 ```bash
-gh workflow run "Windows build" -R Atlanwhite147/openzclick --ref main
-gh workflow run "Android build" -R Atlanwhite147/openzclick --ref main
-gh workflow run "iOS build"     -R Atlanwhite147/openzclick --ref main
-gh workflow run "Web build"     -R Atlanwhite147/openzclick --ref main
-gh workflow run "Web bundle"    -R Atlanwhite147/openzclick --ref main   # the Isolated Web App
+scripts/build-apk.sh            # release APK -> dist/openzclick-release.apk
+scripts/build-apk.sh --debug    # debug APK
+scripts/build-apk.sh --split    # one smaller APK per CPU architecture
+scripts/build-apk.sh --skip-tests
 ```
 
-The Android package is signed with the repository community key (`app/android/keystore/openzclick-test.jks`, password `openzclick`), which is public by design and must never be used for a store release.
+Copy the APK to the phone, open it and accept *install from this source*.
+
+The release APK is signed with the repository community key
+(`app/android/keystore/openzclick-test.jks`, password `openzclick`). That key is
+public, so anyone can sign an APK that installs over yours: never use it for a
+store release or for a build you distribute.
+
+**Other platforms**, from `app/`: `flutter build windows`, `flutter build macos`,
+`flutter build ios --no-codesign`, `flutter build web`. The GitHub Actions
+workflows in `.github/workflows/` do the same on this fork's runners, by hand:
+
+```bash
+gh workflow run "Android build" -R tshihad/openzclick --ref main
+gh workflow run "Windows build" -R tshihad/openzclick --ref main
+gh workflow run "iOS build"     -R tshihad/openzclick --ref main
+gh workflow run "Web build"     -R tshihad/openzclick --ref main
+gh workflow run "Web bundle"    -R tshihad/openzclick --ref main   # the Isolated Web App
+```
 
 ## Ride with MyWhoosh in four steps
 
-You need no account, no cable and no driver. Everything is on the [releases page](https://github.com/Atlanwhite147/openzclick/releases/latest).
+You need no account, no cable and no driver. Build the application first (see *Build*).
 
-1. **Start the application.** On Windows, run `openzclick-setup.exe` and open the shortcut it leaves in the Start menu; on Android, install the APK. The application runs on the machine with MyWhoosh, and the phone only drives it.
+1. **Start the application.** On Windows, run `openzclick-setup.exe` and open the shortcut it leaves in the Start menu; on Android, install the APK you built. The application runs on the machine with MyWhoosh, and the phone only drives it.
 2. **Tap *Start* on the first screen.** It listens for MyWhoosh, and says whether it is announced on your network.
 3. **In MyWhoosh, open the device connection screen and tap the OpenBikeControl icon, top right.** Answer **Yes** to the confirmation. The icon turns blue.
 4. **Ride.** Your buttons shift. The application shows the client count going to 1, so you know MyWhoosh really attached.
@@ -146,7 +156,7 @@ Chrome alone can also install the page as a signed bundle (*Isolated Web App*), 
 ## For developers
 
 ```bash
-git clone https://github.com/Atlanwhite147/openzclick.git
+git clone https://github.com/tshihad/openzclick.git
 cd openzclick
 
 # protocol and transports

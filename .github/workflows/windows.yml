@@ -6,7 +6,7 @@ name: Windows build
 
 # Built on request only. This workflow used to run on every push to `main`,
 # which built six platforms for changes that usually touch one. Run it by hand:
-#   gh workflow run "Windows build" -R Atlanwhite147/openzclick --ref main
+#   gh workflow run "Windows build" -R tshihad/openzclick --ref main
 # The `latest` release keeps this workflow's assets until it runs again: a
 # release upload never deletes an asset it did not upload.
 on:

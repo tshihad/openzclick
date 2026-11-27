@@ -18,8 +18,8 @@ network — it does not know the two are the same phone.
 
 ## Steps
 
-1. Install the APK from the `latest` release
-   (`app-release.apk`). Android will ask for the Bluetooth permissions on first
+1. Build the APK with `scripts/build-apk.sh` and install
+   `dist/openzclick-release.apk` on the phone. Android will ask for the Bluetooth permissions on first
    run; the scan needs them, and nothing else does.
 2. Open openzclick, **Controllers**, press a button on the pod, then **Connect**.
    The row also names which pod it is: `right pod (+)` or `left pod (arrows)`.

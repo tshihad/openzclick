@@ -142,7 +142,7 @@ class TargetScreen extends StatelessWidget {
 ///
 /// Hardcoded on purpose: a bridge has no way to discover the published page, and
 /// a rider scanning a code must land on a page that exists.
-const String webAppUrl = 'https://atlanwhite147.github.io/openzclick/';
+const String webAppUrl = 'https://tshihad.github.io/openzclick/';
 
 /// Card of a native bridge: where a browser console has to dial.
 ///

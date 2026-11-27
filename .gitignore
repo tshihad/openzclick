@@ -9,3 +9,13 @@ app/android/.gradle/
 app/ios/Pods/
 app/macos/Pods/
 .DS_Store
+
+# Build outputs and binaries: never commit them
+dist/
+*.apk
+*.aab
+*.exe
+*.msi
+*.ipa
+*.swbn
+*.dmg
